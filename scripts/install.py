@@ -15,7 +15,6 @@ import os
 import re
 import shutil
 import stat
-import subprocess
 import sys
 import tempfile
 
@@ -258,22 +257,6 @@ def is_ours(index_path):
     return first == INDEX_MARK
 
 
-def ignore_hint(project):
-    # 项目是 git 仓库时，查 .memory/ 有没有被忽略，只用于提示。
-    # 返回 "ignored"、"not-ignored"；不是仓库或 git 不可用时返回 None。
-    try:
-        result = subprocess.run(
-            ["git", "-C", project, "check-ignore", "-q", "--no-index", MEMORY_DIR],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
-    except (OSError, subprocess.SubprocessError):
-        return None
-    if result.returncode == 0:
-        return "ignored"
-    if result.returncode == 1:
-        return "not-ignored"
-    return None
-
-
 def instruction_paths(project, names):
     # 把 --instructions 的每个文件名解析成路径；不在项目目录内、或落在 .memory/ 里的直接报错
     real_project = os.path.realpath(project)
@@ -370,11 +353,8 @@ def run_create(project, paths, dry_run):
             say("提示  " + name + " 不是 UTF-8，没有改动它，请手动处理")
     if dry_run or not changed:
         return 0
-    say("提示：.memory/ 默认不提交到版本库；要不要加忽略规则由你决定。")
     if plan["other_content"]:
         say("提示：.memory/ 里已经有别的内容；移除前请核对清单。")
-    if ignore_hint(project) == "not-ignored":
-        say("提示：当前项目是 git 仓库，.memory/ 没有被忽略，git add -A 会把它加进去。")
     return 0
 
 
