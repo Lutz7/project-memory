@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""project-memory 的脚本测试，共 21 个场景（S1-S21）：创建、移除、检查和各种边界。
+"""project-memory 的脚本测试，共 22 个场景（S1-S22）：创建、移除、检查和各种边界。
 
 只在临时目录里操作，不触碰任何真实项目。
 用法：python3 tests/run_tests.py [install.py 的路径]
@@ -431,8 +431,15 @@ def s21(proj):
     assert before == after, "check 改动了文件"
 
 
+@test(22, "指令文件那一段不超过 1,000 个字符")
+def s22(proj):
+    # 这一段每个会话都会注入，所以有上限；到了只能合并或换掉一行
+    length = len(SECTION.decode("utf-8").rstrip("\n"))
+    assert length <= 1000, "现在是 %d 个字符，超过了 1,000" % length
+
+
 def main():
-    for number in range(1, 22):
+    for number in range(1, 23):
         globals()["s%d" % number]()
     failed = 0
     for number, title, status, detail in sorted(RESULTS):
