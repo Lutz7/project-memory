@@ -456,7 +456,14 @@ def describe_removal(plan, project):
         if item["action"] == "remove":
             anything = True
             total = sum(end - start for start, end in item["ranges"])
-            lines_out.append("  从 %s 去掉这 %d 行：" % (name, total))
+            rest = item["lines"]
+            for start, end in reversed(item["ranges"]):
+                rest = without_section(rest, start, end)
+            if "".join(rest).strip() == "":
+                # 和 apply_remove 的判断一致：去掉后变空的文件会连文件一起删，清单里要写明
+                lines_out.append("  从 %s 去掉这 %d 行，去掉后文件为空，会连文件一起删除：" % (name, total))
+            else:
+                lines_out.append("  从 %s 去掉这 %d 行：" % (name, total))
             start, end = item["ranges"][0]
             lines_out.extend("    | " + preview(line) for line in item["lines"][start:min(end, start + 3)])
         elif item["action"] == "encoding":

@@ -210,6 +210,10 @@ def s8(proj):
 def s9(proj):
     new_project(proj)
     run("--project", proj)
+    code, out, _ = run("--project", proj, "--remove")
+    assert code == 0, out
+    assert "会连文件一起删除" in out, "清单没有写明文件会被删除：" + out
+    assert os.path.exists(os.path.join(proj, "AGENTS.md")), "不带 --yes 却删了文件"
     code, out, _ = run("--project", proj, "--remove", "--yes")
     assert code == 0, out
     assert not os.path.exists(os.path.join(proj, ".memory")), ".memory 没有删除"
@@ -224,6 +228,8 @@ def s10(proj):
     write(os.path.join(proj, "AGENTS.md"), original)
     run("--project", proj)
     assert read(os.path.join(proj, "AGENTS.md")) != original.encode("utf-8")
+    code, out, _ = run("--project", proj, "--remove")
+    assert code == 0 and "会连文件一起删除" not in out, "文件不会变空，清单却不该这么说：" + out
     code, out, _ = run("--project", proj, "--remove", "--yes")
     assert code == 0, out
     assert read(os.path.join(proj, "AGENTS.md")) == original.encode("utf-8"), "没有恢复到接入前的内容"
