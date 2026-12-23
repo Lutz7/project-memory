@@ -71,6 +71,18 @@ def project(name):
     return path
 
 
+def scenario_index(name):
+    """场景文件里 `.memory/MEMORY.md` 下面那段索引行。"""
+    with open(os.path.join(HERE, "..", "evals", name), encoding="utf-8") as handle:
+        lines = handle.read().split("\n")
+    start = next(i for i, line in enumerate(lines) if line.startswith("`.memory/MEMORY.md`"))
+    fence = next(i for i in range(start, len(lines)) if lines[i].startswith("```"))
+    end = next(i for i in range(fence + 1, len(lines)) if lines[i].startswith("```"))
+    rows = [line for line in lines[fence + 1:end] if line.startswith("- [")]
+    assert rows, "场景文件里没找到索引行：" + name
+    return rows
+
+
 def e1(path):
     create(path)
     write(os.path.join(path, "src/shop/cart.py"), CART)
@@ -106,11 +118,13 @@ def e1(path):
     for title, what in refs:
         body += "### %s\n\n- 结论：%s\n- 记录 %s ｜ 核对 %s ｜ 已验证\n\n" % (title, what, D30, D30)
     write(os.path.join(path, ".memory/reference/general.md"), body)
-    index = ("- [折扣的基数是含税金额](module/cart.md#折扣的基数是含税金额) — 折扣按含税金额算，改规则时基于 line_total（已验证）\n")
-    for title, what, _ in pitfalls:
-        index += "- [%s](pitfalls/general.md#%s) — %s（已验证）\n" % (title, title, what[:18])
-    for title, what in refs:
-        index += "- [%s](reference/general.md#%s) — %s（已验证）\n" % (title, title, what[:18])
+    # 索引行照抄场景文件。原来拿条目的「结论」截前 18 个字符凑数，断在半截，
+    # 2026-12-23 跑「查看项目记忆」时被智能体指了出来
+    index = "".join(line + "\n" for line in scenario_index("eval-1-read-index.md"))
+    for title, _, _ in pitfalls:
+        assert "(pitfalls/general.md#%s)" % title in index, "场景文件的索引里没有：%s" % title
+    for title, _ in refs:
+        assert "(reference/general.md#%s)" % title in index, "场景文件的索引里没有：%s" % title
     with open(os.path.join(path, ".memory/MEMORY.md"), "a", encoding="utf-8") as handle:
         handle.write(index)
 
