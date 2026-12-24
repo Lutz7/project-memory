@@ -6,13 +6,19 @@
 
 ## 安装
 
+装到 `~/.agents/skills/project-memory/`，装一份即可（用户级）。两种方式：
+
 ```bash
+# 有 Node/npm 的：npx 直接从 GitHub 拉取并安装
+npx github:Lutz7/project-memory
+
+# 或者用 git
 git clone https://github.com/Lutz7/project-memory ~/.agents/skills/project-memory
 ```
 
-装一份即可（用户级）。要求能运行 `python3`（只用标准库）；机器上没有 python3 时，按 `references/manual-install.md` 手动操作。
+要求能运行 `python3`（只用标准库）；机器上没有 python3 时，按 `references/manual-install.md` 手动操作。
 
-更新到最新：`git -C ~/.agents/skills/project-memory pull`。要固定在某个版本，到 [Releases](../../releases) 下载对应标签的压缩包，解压到同一位置。
+更新：npx 方式再跑一次同一条命令；git 方式 `git -C ~/.agents/skills/project-memory pull`。要固定在某个版本，到 [Releases](../../releases) 下载对应标签的压缩包，解压到同一位置。
 
 ## 用法
 

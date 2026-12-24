@@ -6,11 +6,13 @@
 - **次版本**：新功能或行为变化，老项目不用动（比如给那一段加一行）。
 - **修订号**：修问题，不改行为。
 
-发一个版本的步骤：把改动写进「未发布」段，发版时把这一段标上版本号和日期，`git tag vX.Y.Z && git push origin vX.Y.Z`，再 `gh release create vX.Y.Z`。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+发一个版本的步骤：把改动写进「未发布」段，发版时把这一段标上版本号和日期，同步改 `package.json` 的 `version`，`git tag vX.Y.Z && git push origin vX.Y.Z`，再 `gh release create vX.Y.Z`。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
 ## [未发布]
 
-（暂无）
+### 新增
+
+- npx 安装：仓库加了 `package.json` 和安装脚本 `bin/install.js`，`npx github:Lutz7/project-memory` 会把技能装到 `~/.agents/skills/project-memory/`（不用发布到 npm 源，npx 支持直接从 GitHub 仓库拉取）
 
 ## [1.0.0] – 2026-12-24
 

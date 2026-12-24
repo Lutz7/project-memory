@@ -1,0 +1,23 @@
+{
+  "name": "project-memory",
+  "version": "1.0.0",
+  "description": "Cross-agent project memory skill: keeps reusable, non-obvious project knowledge in .memory/ at the project root. Plain Markdown, stdlib-only Python, any file-capable agent.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lutz7/project-memory.git"
+  },
+  "bin": {
+    "project-memory": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "SKILL.md",
+    "scripts",
+    "templates",
+    "references",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ]
+}
