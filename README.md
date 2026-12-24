@@ -1,12 +1,18 @@
 # project-memory
 
-[![tests](https://github.com/Lutz7/project-memory/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![tests](https://github.com/Lutz7/project-memory/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/Lutz7/project-memory)](../../releases)
 
 跨智能体的项目记忆技能：在项目根目录的 `.memory/` 里保存并维护「下次还会用到、但代码里查不到」的项目知识——踩过的坑、验证过的结论、代码里看不出的决定、外部资料指针。数据是纯 Markdown，任何能发现技能的智能体读写同一份。
 
 ## 安装
 
-把本目录放进 `~/.agents/skills/project-memory/`（用户级，装一份即可）。需要能运行 `python3`（只用标准库）。机器上没有 python3 时，按 `references/manual-install.md` 手动操作。
+```bash
+git clone https://github.com/Lutz7/project-memory ~/.agents/skills/project-memory
+```
+
+装一份即可（用户级）。要求能运行 `python3`（只用标准库）；机器上没有 python3 时，按 `references/manual-install.md` 手动操作。
+
+更新到最新：`git -C ~/.agents/skills/project-memory pull`。要固定在某个版本，到 [Releases](../../releases) 下载对应标签的压缩包，解压到同一位置。
 
 ## 用法
 
