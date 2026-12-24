@@ -11,12 +11,17 @@ permissions:
 jobs:
   script-tests:
     name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # 3.9 是支持的最低版本，3.13 用来确认新版本上也成立
-        python-version: ["3.9", "3.13"]
+        # 3.9 是支持的最低版本，3.13 用来确认新版本上也成立。
+        # 3.9 在 ubuntu-latest 上装不上（停在安装那一步），所以固定在 24.04 上跑。
+        include:
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.13"
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
