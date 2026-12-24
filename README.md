@@ -6,7 +6,7 @@
 
 ## 安装
 
-把本目录放进 `~/.agents/skills/project-memory/`（用户级，装一份即可）。要求 Python 3.9+（只用标准库）。
+把本目录放进 `~/.agents/skills/project-memory/`（用户级，装一份即可）。需要能运行 `python3`（只用标准库）。机器上没有 python3 时，按 `references/manual-install.md` 手动操作。
 
 ## 用法
 
