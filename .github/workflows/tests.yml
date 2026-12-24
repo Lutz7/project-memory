@@ -10,24 +10,11 @@ permissions:
 
 jobs:
   script-tests:
-    name: Python ${{ matrix.python-version }}
-    strategy:
-      fail-fast: false
-      matrix:
-        # 3.9 是支持的最低版本，3.13 用来确认新版本上也成立。
-        # 3.9 在 ubuntu-latest 上装不上（停在安装那一步），所以固定在 24.04 上跑。
-        include:
-          - python-version: "3.9"
-            os: ubuntu-24.04
-          - python-version: "3.13"
-            os: ubuntu-latest
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: 语法检查
-        run: python -m compileall -q scripts tests
-      - name: 脚本测试
-        run: python tests/run_tests.py
+      # 用系统自带的 Python，不指定版本：这里管“新的版本上还跑得通”，
+      # 3.9 由本机跑（见 tests/README.md）
+      - run: python3 --version
+      - run: python3 -m compileall -q scripts tests
+      - run: python3 tests/run_tests.py
