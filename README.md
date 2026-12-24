@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/Lutz7/project-memory/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-跨智能体的项目记忆技能：在项目根目录的 `.memory/` 里保存并维护「下次还会用到、但代码里查不到」的项目知识——踩过的坑、验证过的结论、代码里看不出的决定、外部资料指针。数据是纯 Markdown，ZCode、OpenCode 等能从 `~/.agents/skills` 发现技能的智能体读写同一份。
+跨智能体的项目记忆技能：在项目根目录的 `.memory/` 里保存并维护「下次还会用到、但代码里查不到」的项目知识——踩过的坑、验证过的结论、代码里看不出的决定、外部资料指针。数据是纯 Markdown，任何能发现技能的智能体读写同一份。
 
 ## 安装
 
